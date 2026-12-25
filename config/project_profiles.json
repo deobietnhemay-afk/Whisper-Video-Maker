@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "export_profiles": {
+    "youtube_1080p": {"width": 1920, "height": 1080, "fps": 30, "preset": "veryfast", "crf": 23, "audio_bitrate": "192k"},
+    "tiktok_1080x1920": {"width": 1080, "height": 1920, "fps": 30, "preset": "veryfast", "crf": 23, "audio_bitrate": "192k"},
+    "square_1080": {"width": 1080, "height": 1080, "fps": 30, "preset": "veryfast", "crf": 23, "audio_bitrate": "192k"}
+  },
+  "project_profiles": {
+    "balanced": {"asr_model": "small", "export_profile": "youtube_1080p", "audio_preprocess": {"enabled": false, "preset": "normalize"}, "quality_gate": true, "preview": {"enabled": false, "seconds": 30}},
+    "tiktok": {"asr_model": "small", "export_profile": "tiktok_1080x1920", "audio_preprocess": {"enabled": false, "preset": "normalize"}, "quality_gate": true, "preview": {"enabled": false, "seconds": 30}},
+    "youtube": {"asr_model": "small", "export_profile": "youtube_1080p", "audio_preprocess": {"enabled": false, "preset": "normalize"}, "quality_gate": true, "preview": {"enabled": false, "seconds": 30}},
+    "square": {"asr_model": "small", "export_profile": "square_1080", "audio_preprocess": {"enabled": false, "preset": "normalize"}, "quality_gate": true, "preview": {"enabled": false, "seconds": 30}}
+  }
+}

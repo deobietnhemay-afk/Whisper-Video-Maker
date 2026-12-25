@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "python": {
+    "minimum": "3.10",
+    "maximum": "3.13",
+    "preferred": [
+      "python3.12",
+      "python3.13",
+      "python3.11",
+      "python3.10"
+    ]
+  },
+  "environments": {
+    "alignment": "whisperx-venv",
+    "asr": "venv",
+    "share_for_fresh_install": true
+  },
+  "packages": {
+    "system": [
+      "ffmpeg",
+      "python3-venv",
+      "fontconfig",
+      "fonts-dejavu-core",
+      "util-linux"
+    ],
+    "asr_pip": "openai-whisper==20250625",
+    "alignment_pip": "whisperx==3.8.6",
+    "cpu_torch_index": "https://download.pytorch.org/whl/cpu",
+    "cpu_torch_packages": [
+      "torch",
+      "torchvision",
+      "torchaudio"
+    ]
+  },
+  "models": {
+    "asr_model": "small",
+    "prefetch_missing": true,
+    "alignment_files": [
+      "model_handling.py",
+      "config.json",
+      "preprocessor_config.json",
+      "special_tokens_map.json",
+      "tokenizer_config.json",
+      "vocab.json",
+      "added_tokens.json",
+      "alphabet.json",
+      "pytorch_model.bin"
+    ],
+    "verify_load_timeout_seconds": 600
+  },
+  "storage": {
+    "warn_below_gb_for_python_install": 4.0,
+    "warn_below_gb_for_model_download": 1.5,
+    "disable_pip_cache": true,
+    "minimum_available_ram_gb_for_model_check": 3.0
+  },
+  "disk_manager": {
+    "stale_temp_hours": 72,
+    "render_estimate_gb_per_hour": 0.35,
+    "render_reserve_gb": 0.5,
+    "flac_estimate_gb_per_hour": 0.55,
+    "flac_reserve_gb": 0.5,
+    "restore_min_free_gb": 4.0
+  },
+  "dependency_manager": {
+    "enabled": true,
+    "state_dir": ".state/dependency-locks",
+    "restore_min_free_gb": 4.0,
+    "never_auto_upgrade": true,
+    "snapshot_after_verified_setup": false
+  }
+}
